@@ -1,147 +1,217 @@
-# 任务可视化（dsh-task-visualizer）
+<div align="center">
+  <img src="https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/assets/icon-512.png" width="150" alt="dsh-task-visualizer icon" />
+</div>
 
-DeepSeek Harness 的**只读**执行可视化插件：默认打开面向管理者的极简**任务看板**——当前任务与目标、进度与预计完成时间、关键风险与应对、需要老板拍板的事项、下一步优先级，一屏看完；底部「查看技术详情」可进入完整技术视图（多代理拓扑、团队任务 DAG、时间线、工具调用、工作区文件与差异、消息与观测缺口），并支持真实历史会话（`session.v4.jsonl.zstd`）只读回放。
+<h1 align="center">dsh-task-visualizer</h1>
 
-面板入口：DSH 侧边栏「任务可视化」（`sidebar.panellist` id `dsh-task-visualizer`，order 35）；主区域页面注册在 `main` 槽位。
+<p align="center">
+  <a href="https://www.npmjs.com/package/dsh-task-visualizer"><img src="https://img.shields.io/npm/v/dsh-task-visualizer?color=2563eb&logo=npm&logoColor=white" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/dsh-task-visualizer"><img src="https://img.shields.io/npm/dm/dsh-task-visualizer?color=22c55e&logo=npm&logoColor=white" alt="npm downloads" /></a>
+  <a href="https://github.com/jasonzeliu-ui/dsh-task-visualizer/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-16a34a?logo=opensourceinitiative&logoColor=white" alt="License: MIT" /></a>
+  <a href="https://github.com/jasonzeliu-ui/dsh-task-visualizer/stargazers"><img src="https://img.shields.io/github/stars/jasonzeliu-ui/dsh-task-visualizer?color=f59e0b&logo=github" alt="GitHub stars" /></a>
+</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/DeepSeek-Harness-4d6bfe" alt="DeepSeek Harness" />
+  <img src="https://img.shields.io/badge/Node.js-%E2%89%A524-339933?logo=nodedotjs&logoColor=white" alt="Node.js 24+" />
+  <img src="https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/mode-observe--only-0ea5e9" alt="observe-only" />
+</p>
 
-不安装也能先看：**[在线演示](https://jasonzeliu-ui.github.io/dsh-task-visualizer/)**（GitHub Pages，纯合成数据）或 [离线演示 HTML](artifacts/demo/task-visualizer-demo.html)（单文件、无网络请求，下载后双击用浏览器打开）。
+<p align="center">
+  <strong>🔭 Read-only execution visualizer for DeepSeek Harness</strong><br/>
+  See what is running, how far along it is, what is blocked, and what has been delivered — at a glance.
+</p>
 
-![任务看板](https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/artifacts/screenshots/boss-baseline.png)
+<p align="center">
+  🌐 <a href="https://jasonzeliu-ui.github.io/dsh-task-visualizer/">Live Demo</a>
+  · ⬇️ <a href="https://github.com/jasonzeliu-ui/dsh-task-visualizer/blob/main/artifacts/demo/task-visualizer-demo.html">Offline Demo HTML</a>
+  · 📦 <a href="https://www.npmjs.com/package/dsh-task-visualizer">npm</a>
+  · <b>English</b> | <a href="https://github.com/jasonzeliu-ui/dsh-task-visualizer/blob/main/README.zh-CN.md">简体中文</a>
+</p>
 
-## 任务看板（默认视图）
+> ⚠️ **Important notice**
+>
+> - 🔒 **Read-only by design** — the plugin only observes. There is no pause, retry, approve, edit, or workspace-write endpoint; every API is a `GET`.
+> - 🧭 **Honest by default** — anything without event evidence is shown as *unknown* and no progress is fabricated. History logs carry no workspace snapshots, so historical file diffs are unavailable.
+> - 🛡️ **Privacy first** — only real user/assistant message text is shown (redacted and truncated); model reasoning is never collected. The preview server binds to `127.0.0.1` only.
+> - 💡 **Try before you install** — the demo is one self-contained HTML file with synthetic data; just open it in a browser.
 
-界面为统一的白天浅色主题（浅灰底 + 白色卡片 + 蓝/绿/橙状态色，不依赖宿主深浅色设置）。顶部只有一个「会话」下拉框（合成演示与真实历史运行都在这里切换）、演示/实时状态标记和刷新按钮。主体按老板关心的五个问题组织：
+## 🧭 What is it?
 
-| 区块 | 回答的问题 | 数据来源与诚实边界 |
+**dsh-task-visualizer** is a DeepSeek Harness plugin. It opens on a minimal, manager-friendly **task dashboard** (当前任务 / 当前进度 / 任务流程图 / 关键风险 / 需要支持 / 下一步, plus a right column with active agents, live events and deliverables) — one screen tells you whether the work is on track. Click **查看技术详情 → View technical details** at the bottom to enter the full technical view: multi-agent topology, team-task DAG, Gantt timeline, tool calls, workspace files & diffs, messages and observation gaps. Real historical sessions (`session.v4.jsonl.zstd`) can be replayed read-only.
+
+- 📍 **Where to find it** — DSH sidebar → **任务可视化** (`sidebar.panellist`, id `dsh-task-visualizer`, order 35). The main-area page is registered in the `main` slot.
+- 🎨 **Theme** — fixed light palette (soft gray background, white cards, blue/green/amber status colors), independent of the host light/dark setting.
+- 🈶 **UI language** — the current UI copy is Chinese; documentation is available in English and [简体中文](https://github.com/jasonzeliu-ui/dsh-task-visualizer/blob/main/README.zh-CN.md).
+
+## 📸 Screenshots
+
+| 🧭 Task dashboard (default) | ✋ Waiting for approval |
+| :---: | :---: |
+| ![Task dashboard](https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/artifacts/screenshots/boss-baseline.png) | ![Waiting for approval](https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/artifacts/screenshots/boss-approval.png) |
+| 🧩 A new task lands — flow chart and progress update in place | ✅ All done — 100% delivered |
+| ![Task added](https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/artifacts/screenshots/boss-task-added.png) | ![All done](https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/artifacts/screenshots/boss-done.png) |
+| 🔬 Technical details — agent topology | 📱 Narrow viewport (1280 px) |
+| ![Agent topology](https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/artifacts/screenshots/detail-topology.png) | ![Narrow viewport](https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/artifacts/screenshots/boss-narrow.png) |
+
+More screenshots: [`detail-tasks`](https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/artifacts/screenshots/detail-tasks.png) · [`detail-timeline`](https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/artifacts/screenshots/detail-timeline.png) · [`detail-tools`](https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/artifacts/screenshots/detail-tools.png) · [`detail-files`](https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/artifacts/screenshots/detail-files.png) · [`detail-messages`](https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/artifacts/screenshots/detail-messages.png) (all in [`artifacts/screenshots/`](https://github.com/jasonzeliu-ui/dsh-task-visualizer/tree/main/artifacts/screenshots)).
+
+## 🧭 Task dashboard (default view)
+
+At the top there is a single **会话 (Session)** dropdown (synthetic demo and real historical runs are all switched here), a demo/live badge and a refresh button. The body answers the five questions a manager cares about:
+
+| 🧩 Block | ❓ Question it answers | 📊 Source & honesty boundary |
 | --- | --- | --- |
-| 当前任务 | 我正在做 X，目标是 Y | X 优先取进行中任务的摘要+描述，其次取最近一条进行中待办，再其次取会话标题；Y 取最近一条真实用户指令（截断展示），并标注「来自你最近的指令」；无指令记录时回退到任务描述。 |
-| 当前进度 | 已完成 A/B，预计何时完成 | 优先按团队任务（隐藏已删除项并注明数量），没有团队任务时按主代理待办清单统计；预计完成时间仅对运行中的会话按已用时间线性粗估，并标注「仅供参考」；等待审批/阻塞/历史回放/已完成时不估算。没有任务记录的会话显示「未记录任务」，不编造比例。 |
-| 任务流程图 | 实际在跑哪些任务、卡在哪、先后关系如何 | 树状/流程图：左侧「目标」根节点，右侧按 `blockedBy` 依赖深度分层的任务节点，箭头从根指向无前置依赖的任务、从阻塞者指向被阻塞者（按上游状态着为蓝/橙/绿/灰）。节点用颜色与左边框区分状态：已完成（绿）、进行中（蓝）、待办/等待前置（橙，虚线表示未开始）；进行中任务显示负责代理与「代理待办 done/total」小进度条，待办显示「等待 T3、T4」。没有团队任务时按主代理待办生成一列星型图，最多显示 12 项并注明隐藏数量；依赖成环时给出警告且不会死循环。 |
-| 关键风险 | 目前有 Z 风险，应对方案是 | 审批等待、工具失败（同一调用不重复计数，恢复后不再展示）、失败回合、长时无新进展的进行中任务、观测缺口。每条配对建议的应对（如「代理已继续后续步骤，关注是否复发」）。只展示由事件推导的风险，不预测。 |
-| 需要支持 | 需要老板协调/拍板什么 | 待处理审批（工具名、原因、操作摘要、发起时间）。看板只读，不提供审批按钮，提示到 DeepSeek Harness 的审批入口处理。 |
-| 下一步 | 接下来优先做什么 | 先列进行中的任务，再按 DAG 就绪顺序列待办任务；被依赖阻塞的任务标注「等待 …」。没有任务记录时明确说明无法给出。 |
-| 右栏：活跃 Agent / 实时执行事件 / 交付结果 | 谁在干活、刚刚发生了什么、产出在哪 | **活跃 Agent**：`进行中 + 等待审批` 计为活跃，显示 活跃数/总数 与每个代理的状态（运行中/等待审批/已完成/空闲/失败/未知）；历史日志不记录运行态，未知不冒充完成。**实时执行事件**：取时间线最近 6 条（最新在前），带时间、代理色标与事件色标，每 2.8 秒向上轮播一条，右上角按钮或鼠标悬停可暂停；底部注明事件总数与轮播节奏；`prefers-reduced-motion` 下不自动轮播。**交付结果**：工作区文件数、+/− 行合计、已完成/总任务数、最近 4 个文件（超出提示到技术详情 → 文件查看）与最近一条助手交付说明（优先根代理）；运行中显示「产出中」，会话完成显示「已交付」；历史回放无文件快照时只展示交付说明，不伪造文件。 |
+| 🎯 **Current task** (当前任务) | I am doing X, the goal is Y | X prefers the summary + description of in-progress tasks, then the latest in-progress todo, then the session title. Y takes the latest real user instruction (truncated, tagged “from your latest instruction”); falls back to the task description when no instruction was recorded. |
+| 📈 **Progress** (当前进度) | A of B done — when will it finish? | Prefers team tasks (deleted ones are hidden with a count); falls back to the root agent todo list when there are no team tasks. The ETA is a rough linear projection from elapsed time only for running sessions, and is labelled “for reference only”; it is not estimated while waiting for approval, blocked, in historical replay, or completed. Sessions with no task records show “未记录任务” and never invent a ratio. |
+| 🌳 **Task flow chart** (任务流程图) | Which tasks are actually running, where are they stuck, what is the ordering? | Left root node = goal, right nodes are layered by `blockedBy` depth. Arrows go from the root to tasks with no blockers, and from blockers to blocked tasks (tinted by the upstream state: blue / amber / green / gray). Nodes use color and a left border for status: done (green), in progress (blue), todo / waiting (amber, dashed = not started). In-progress nodes show the owning agent and an “agent todos done/total” mini bar; todo nodes show “等待 T3、T4”. Without team tasks it falls back to a single-column star chart of the root agent todos (max 12, hidden count noted); dependency cycles show a warning and never loop forever. |
+| ⚠️ **Key risks** (关键风险) | There are Z risks — what should we do about them? | Waiting approvals, tool failures (deduplicated per call, cleared after recovery), failed turns, in-progress tasks with no progress for a long time, and observation gaps. Each risk is paired with a suggested response (e.g. “the agent has continued; watch for recurrence”). Only risks derived from events are shown — nothing is predicted. |
+| 🙋 **Needs support** (需要支持) | What needs a decision or coordination? | Pending approvals: tool name, reason, action summary, start time. The dashboard is read-only and offers no approve button; it points you to the DeepSeek Harness approval entry. |
+| ⏭️ **Next step** (下一步) | What should happen next, in priority order? | In-progress tasks first, then todo tasks in DAG-readiness order; tasks blocked by dependencies are marked “等待 …”. When there are no task records it says so explicitly. |
 
-历史回放运行只读取日志里已有的任务/待办/审批记录：日志通常不含任务清单，此时进度显示「未记录任务」、看板显示空态说明，不会伪造。
+### 🧱 Right column: active agents · live events · deliverables
 
-## 技术详情视图
-
-从看板底部「查看技术详情」进入；详情页头部左上角「看板」按钮可随时返回。
-
-![拓扑与实时状态](https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/artifacts/screenshots/detail-topology.png)
-
-## 功能
-
-| 模块 | 内容 |
+| 🧩 Card | 📋 Content |
 | --- | --- |
-| 运行概览 | 团队任务进度、令牌用量、代理/工具/后台任务/审批/时间线/错误计数、观测范围与限额；`#preview-…` 为合成演示运行。 |
-| 拓扑 | 左侧代理树 + 右侧分层代理图（连线来自 `subagent/catalog` 与子会话 `header.parentSession`）；只在目录中出现的代理标记为 `未知（目录引用）`，不伪造完成状态。 |
-| 任务 | 团队任务 DAG（按 `blockedBy` 分层，含状态/负责人/修订号/描述/写入范围）、待办与写入分组；已删除团队任务隐藏并显示数量。 |
-| 时间线 | 甘特图（同一代理的并发跨度按子泳道堆叠，不再互相遮挡）+ 事件流表（最近在前）。未闭合跨度以斜纹标示并声明不代表真实耗时。 |
-| 工具 | 工具调用表（状态、摘要、代理、开始时间、耗时、错误）；支持按状态/代理筛选与行内检查器。 |
-| 文件 | **工作区文件（权威）**：来自 `workspace/changes` 事件 + workspace 服务快照（增/删行数、查看 Diff）；**推断的文件线索（非权威）**：由工具参数推导，明确声明不代表已落盘。 |
-| 文件差异 | 右侧检查器逐 hunk 展示文本差异；历史会话日志不含文件快照，因此历史运行的 Diff 不可用（返回 `DIFF_UNAVAILABLE`）。 |
-| 消息与缺口 | 工具失败等错误、观测缺口（`tool-call-missing`、`turn-end-missing`、`agent-parent-missing` 等）、真实用户/助手消息文本（已脱敏、截断，不采集模型推理内容）。 |
-| 检查器 | 运行/代理/任务/工具/文件/消息详情，只读展示，无任何控制按钮。 |
+| 🤖 **Active agents** (活跃 Agent) | `in progress + waiting for approval` count as active. Shows active / total and every agent status (running / waiting approval / completed / idle / failed / unknown). Historical logs do not record runtime state, so *unknown* is never passed off as completed. |
+| 📡 **Live execution events** (实时执行事件) | The latest 6 timeline events (newest first), with time, agent color chip and event tone. The list rotates upward by one row every 2.8 s; pause with the top-right button or by hovering. The footer states the total event count and the cadence; auto-rotation is disabled under `prefers-reduced-motion`. |
+| 📦 **Deliverables** (交付结果) | Workspace file count, total +/− lines, completed / total tasks, the latest 4 files (with a hint to open Technical details → Files for more) and the latest assistant delivery note (root agent preferred). Shows “产出中” while running and “已交付” once the session is complete. Historical replay without file snapshots shows the delivery note only — no files are fabricated. |
 
-更多界面截图见 [`artifacts/screenshots/`](artifacts/screenshots)：看板 `boss-baseline`、`boss-approval`、`boss-task-added`、`boss-done`、`boss-narrow`；技术详情 `detail-topology`、`detail-tasks`、`detail-timeline`、`detail-tools`、`detail-files`、`detail-messages`。
+> 🕰️ **Historical replay** reads only the task / todo / approval records that exist in the log. Logs usually contain no task list, so progress honestly shows “未记录任务” and the dashboard shows an explanatory empty state instead of making things up.
 
-## 只读边界与数据诚实性
+## 🔬 Technical details view
 
-- 后端仅暴露 GET 接口；`/capabilities` 明确 `mode: observe-only`、`features.commands: false`。不提供暂停、重试、审批、修改会话或写入工作区的任何命令入口。
-- 所有状态来自 DSH 会话事件投影或历史日志回放：没有事件依据的字段显示「未知 / —」，不猜测。
-- 历史日志为多帧 zstd 压缩（`session.v4.jsonl.zstd`），解析时逐帧容错：损坏帧跳过并计入 `failedFrames`，后续帧仍可解析；单行损坏不影响后续行。
-- 安全：仅监听 `127.0.0.1`（预览服务）；HTTP 响应带 `Cache-Control: no-store`、`X-Content-Type-Options: nosniff`、`Referrer-Policy: no-referrer`；请求 id 经 `isSafeId` 校验，错误统一为 `{error:{code,message}}`，无内部路径/堆栈泄漏。
+Open it from **查看技术详情 → View technical details** at the bottom of the dashboard; the **看板 → Dashboard** button at the top-left of the detail header returns at any time.
 
-## 目录结构
+| 🧩 Tab / Module | 📋 What it shows |
+| --- | --- |
+| 🏠 **Run overview** (运行概览) | Team-task progress, token usage, agent / tool / background-job / approval / timeline / error counters, observation scope and limits; `#preview-…` marks a synthetic demo run. |
+| 🕸️ **Topology** (拓扑) | Agent tree on the left + layered agent graph on the right (links come from `subagent/catalog` and sub-session `header.parentSession`). Agents that only appear in the catalog are marked `未知（目录引用）` — completion is never invented. |
+| ✅ **Tasks** (任务) | Team-task DAG (layered by `blockedBy`, with status / owner / revision / description / write scopes), plus todo and write groups; deleted team tasks are hidden with a count. |
+| 📅 **Timeline** (时间线) | Gantt chart (concurrent spans of the same agent are stacked into sub-lanes so they no longer hide each other) + event stream table (newest first). Unclosed spans are hatched and explicitly declared not to represent real duration. |
+| 🛠️ **Tools** (工具) | Tool-call table (status, summary, agent, start time, duration, error), filterable by status / agent, with an inline inspector. |
+| 📁 **Files** (文件) | **Workspace files (authoritative)**: from `workspace/changes` events + workspace service snapshots (added / deleted line counts, View Diff). **Inferred file hints (non-authoritative)**: derived from tool arguments, explicitly declared not to mean written to disk. |
+| 🧾 **File diff** (文件差异) | The right-hand inspector renders text diffs hunk by hunk. Historical session logs contain no file snapshots, so Diff is unavailable for historical runs (`DIFF_UNAVAILABLE`). |
+| 💬 **Messages & gaps** (消息与缺口) | Errors such as tool failures, observation gaps (`tool-call-missing`, `turn-end-missing`, `agent-parent-missing`, …), and real user / assistant message text (redacted and truncated; model reasoning is never collected). |
+| 🔍 **Inspector** (检查器) | Run / agent / task / tool / file / message details. Read-only — there are no control buttons anywhere. |
 
+![Technical details — topology and live status](https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/artifacts/screenshots/detail-topology.png)
+
+## 🔒 Read-only boundary & data honesty
+
+- 🚫 **No control endpoints** — the backend exposes only `GET` routes; `/capabilities` declares `mode: observe-only` and `features.commands: false`. There is no endpoint to pause, retry, approve, modify a session, or write to the workspace.
+- 🧭 **No guesses** — every state is projected from DSH session events or historical log replay; fields without event evidence show “未知 / —”.
+- 🧱 **Fault-tolerant decoding** — history logs are multi-frame zstd (`session.v4.jsonl.zstd`); decoding tolerates errors frame by frame: a corrupt frame is skipped and counted in `failedFrames`, later frames still decode, and one corrupt line does not affect the lines after it.
+- 🛡️ **Hardening** — the preview server listens on `127.0.0.1` only; HTTP responses carry `Cache-Control: no-store`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`; request ids are validated by `isSafeId`; errors use a uniform `{error:{code,message}}` shape with no internal paths or stack traces leaked.
+
+## 🚀 Quick start
+
+### 👀 Look before you install
+
+- 🌐 **Online demo** — <https://jasonzeliu-ui.github.io/dsh-task-visualizer/> (GitHub Pages, synthetic data only).
+- ⬇️ **Offline demo** — [`artifacts/demo/task-visualizer-demo.html`](artifacts/demo/task-visualizer-demo.html): a single file with no network requests; download it and double-click to open in a browser (no plugin install or server needed). It contains a synthetic run with 6 stages (baseline → tool call → waiting for approval → approved → new task → all done; pause / restart / jump from the top bar), the full task dashboard and flow chart, the technical view, and working file diffs.
+
+### 📦 Install into DeepSeek Harness
+
+The plugin is a standard DSH bundle (`dsh.bundle.patch` points to `cordis.patch.yml`, `dsh.client.platform` is `web`) and can be installed into any DSH profile.
+
+```bash
+# 1) From npm (recommended)
+dsh plugin --profile <name> add dsh-task-visualizer
+
+# Just-published version not resolving yet (pnpm release-age window)? Pin the version:
+dsh plugin --profile <name> add dsh-task-visualizer@0.1.0
+
+# 2) Directly from GitHub source
+dsh plugin --profile <name> add github:jasonzeliu-ui/dsh-task-visualizer
+
+# 3) From a local clone
+git clone https://github.com/jasonzeliu-ui/dsh-task-visualizer.git
+dsh plugin --profile <name> add file:<absolute-path-to-repo>
 ```
-src/host/           宿主端插件（Node，无 React）
-  index.js          Cordis 插件入口：注入 webServer / sessions，注册 /dsh-task-visualizer/api
-  store.js          RunStore：历史索引、实时会话挂载、SSE 订阅、快照缓存、Diff
-  reducer.js        事件规约 → 拓扑/任务/工具/跨度/文件/消息/错误/缺口
-  history.js        历史目录扫描、zstd 会话日志加载、LRU 缓存
-  zstd.js           多帧 zstd 解码与逐行 JSON 解析、头部读取
-  http.js           GET 路由、参数校验、统一错误
-  limits.js         默认限额与合并
-src/client/         面板 UI（React 19，自包含样式，无外部 CSS 依赖）
-  index.jsx         槽位注册（main / sidebar.panellist）+ 错误边界
-  App.jsx           布局、数据轮询/SSE 合并、选中态
-  api.js            同源 API 封装与 SSE 解码
-  boss.js           任务看板纯函数规约（当前任务/进度/ETA 粗估/风险/需要支持/下一步/看板分列/流程图布局 buildFlow/右栏 buildAgentsSummary·buildEvents·buildDeliverables）
-  components/       BossView / BossFlow / BossAside / TopologyView / TasksView / TimelineView / ToolsView / FilesView / MessagesView / Inspector / RunsSidebar / DiffView
-src/preview/        独立预览页面入口（esbuild 打包）；static-demo-shim.js 为离线 HTML 的 fetch/SSE 模拟层
-scripts/build.mjs   构建 host + client + preview 三个产物到 lib/ 与 preview-assets/
-scripts/preview.mjs 本地预览服务：合成演示运行 + 可选真实历史只读回放
-scripts/build-demo-html.mjs 录制合成演示的 6 个阶段，内联为单文件离线 HTML（artifacts/demo/）
-tests/              node:test 测试：zstd / 历史索引 / HTTP + SSE + 历史回放 / 任务看板规约（boss.test.mjs）
-lib/                构建产物（package.json exports 指向）
-```
 
-## 构建、测试与本地预览
+`dsh plugin` reconciles the profile’s `package.json` and `dsh.profile.bundles` after installing. Restart the profile / app, and the **任务可视化** entry appears in the sidebar.
 
-要求：Node.js ≥ 24（使用内置 `zlib.zstdCompressSync` / `zstdDecompressSync`）。
+> 🖥️ **Desktop app (`desktop` profile)** — this profile is managed exclusively by the Electron application, and the CLI refuses to touch it (`profile "desktop" is managed exclusively by the Electron application`). Install the local repo folder (absolute path, e.g. `<path-to-repo>`) through the DeepSeek Harness desktop plugin manager, then restart the app.
+
+## 🧱 Build, test & local preview
+
+Requirements: **Node.js ≥ 24** (uses built-in `zlib.zstdCompressSync` / `zstdDecompressSync`).
 
 ```bash
 git clone https://github.com/jasonzeliu-ui/dsh-task-visualizer.git
 cd dsh-task-visualizer
-npm install            # 仅 devDependencies：esbuild / react / react-dom
-npm run build          # 产出 lib/index.js、lib/client.js、preview-assets/preview.js
-npm test               # node --test tests/*.test.mjs（当前 45 项全部通过）
+npm install            # devDependencies only: esbuild / react / react-dom
+npm run build          # emits lib/index.js, lib/client.js, preview-assets/preview.js
+npm test               # node --test tests/*.test.mjs (45 tests, all passing)
 npm run check          # build + test
-npm run preview        # http://127.0.0.1:4791，合成演示 + 真实历史回放
+npm run preview        # http://127.0.0.1:4791 — synthetic demo + real-history replay
 ```
 
-预览服务环境变量：`PREVIEW_PORT`、`PREVIEW_HOST`、`PREVIEW_NO_REAL_HISTORY=1`、`PREVIEW_NO_AUTO_STORY=1`、`DSH_TASK_VISUALIZER_SESSIONS_ROOT`。
+Preview server environment variables: `PREVIEW_PORT`, `PREVIEW_HOST`, `PREVIEW_NO_REAL_HISTORY=1`, `PREVIEW_NO_AUTO_STORY=1`, `DSH_TASK_VISUALIZER_SESSIONS_ROOT`.
 
-### 离线演示 HTML
+### 🧪 Offline demo HTML
 
-`npm run demo:html` 生成 `artifacts/demo/task-visualizer-demo.html`：单文件、无网络请求，双击即可在浏览器打开（无需安装插件或启动服务）。打开后默认就是白天主题的任务看板与任务流程图。内含 1 个合成演示运行的 6 个阶段（基线 → 工具调用 → 等待审批 → 审批通过 → 新增任务 → 全部完成，顶部可暂停/重播/跳转）；看板底部「查看技术详情」同样可切换到拓扑、DAG 等技术视图；合成演示的文件 Diff 可用。产物只包含合成数据，不读取本机真实会话，可安全公开分发。仓库内的 `docs/index.html` 即该文件的副本，用作 GitHub Pages 在线演示的入口（`docs/.nojekyll` 关闭 Jekyll 处理）；重新生成演示后请一并复制：`cp artifacts/demo/task-visualizer-demo.html docs/index.html`。
+`npm run demo:html` generates `artifacts/demo/task-visualizer-demo.html`: one file, zero network requests, double-click to open in a browser. It bakes in the 6 stages of one synthetic run and contains synthetic data only — it never reads local sessions, so it is safe to publish. `docs/index.html` in the repo is a copy of this file and serves as the GitHub Pages entry (`docs/.nojekyll` disables Jekyll). After regenerating the demo, copy it over: `cp artifacts/demo/task-visualizer-demo.html docs/index.html`.
 
-如需在本地演示里附带自己的真实历史运行做只读回放，可设置 `TV_DEMO_REAL=N`（例如 `TV_DEMO_REAL=8 npm run demo:html`），会额外内嵌本机最近的 N 个历史会话快照。**真实快照包含本机会话的标题、工作目录与消息文本，只适合本地查看，请勿提交或公开分发。**
+To embed your own recent real sessions into a local demo, set `TV_DEMO_REAL=N` (e.g. `TV_DEMO_REAL=8 npm run demo:html`). **Real snapshots contain local session titles, working directories and message text — for local viewing only; do not commit or distribute them.**
 
-## 安装到 DeepSeek Harness 桌面端
+## 🧩 Project structure
 
-插件是一个标准 DSH bundle（`package.json` 的 `dsh.bundle.patch` 指向 `cordis.patch.yml`，`dsh.client.platform` 为 `web`），可安装到任意 DSH profile。
-
-- **桌面端（`desktop` profile）**：该 profile 由 Electron 应用独占管理，CLI 会拒绝操作（`dsh plugin --profile desktop add …` 报错 `profile "desktop" is managed exclusively by the Electron application`）。请先 `git clone https://github.com/jasonzeliu-ui/dsh-task-visualizer.git`（或下载 Release 后解压），在 DeepSeek Harness 桌面端的插件管理界面中安装本地文件夹（仓库根目录的绝对路径，例如 `<仓库路径>`），然后重启应用；侧边栏会出现「任务可视化」入口。
-- **其他 profile（如 `tui` / `web`）**：可用 CLI 安装，`dsh plugin` 会在安装后自动 reconcile profile 的 `package.json` 与 `dsh.profile.bundles`：
-
-```bash
-dsh plugin --profile <name> add file:<仓库的绝对路径>
+```
+src/host/            Host-side plugin (Node, no React)
+  index.js          Cordis plugin entry: injects webServer / sessions, registers /dsh-task-visualizer/api
+  store.js          RunStore: history index, live-session attachment, SSE subscriptions, snapshot cache, Diff
+  reducer.js        Event reducer → topology / tasks / tools / spans / files / messages / errors / gaps
+  history.js        History directory scan, zstd session-log loading, LRU cache
+  zstd.js           Multi-frame zstd decoding, line-by-line JSON parsing, header reading
+  http.js           GET routes, parameter validation, uniform errors
+  limits.js         Default limits and merging
+src/client/          Panel UI (React 19, self-contained styles, no external CSS dependency)
+  index.jsx         Slot registration (main / sidebar.panellist) + error boundary
+  App.jsx           Layout, data polling / SSE merge, selection state
+  api.js            Same-origin API wrapper and SSE decoding
+  boss.js           Pure selectors for the dashboard (current task / progress / ETA estimate / risks / needs support / next step / board columns / buildFlow layout / right column buildAgentsSummary · buildEvents · buildDeliverables)
+  components/       BossView / BossFlow / BossAside / TopologyView / TasksView / TimelineView / ToolsView / FilesView / MessagesView / Inspector / RunsSidebar / DiffView
+src/preview/        Standalone preview entry (bundled by esbuild); static-demo-shim.js is the fetch/SSE mock for the offline HTML
+scripts/build.mjs   Builds host + client + preview into lib/ and preview-assets/
+scripts/preview.mjs Local preview server: synthetic demo run + optional read-only real-history replay
+scripts/build-demo-html.mjs Records 6 stages of the synthetic demo and inlines them into one offline HTML (artifacts/demo/)
+tests/              node:test suites: zstd / history index / HTTP + SSE + history replay / dashboard selectors (boss.test.mjs)
+lib/                Build output (pointed to by package.json exports)
 ```
 
-## 宿主端接口
+## 🔌 Host API
 
-所有接口位于前缀 `/dsh-task-visualizer/api`（同源、只读 GET）：
+All routes live under the prefix `/dsh-task-visualizer/api` (same-origin, read-only `GET`):
 
-| 路由 | 说明 |
+| 🛣️ Route | 📋 Description |
 | --- | --- |
-| `GET /capabilities` | 插件版本、模式（`observe-only`）、限额、特性开关。 |
-| `GET /runs?limit=1..200&q=` | 运行列表摘要：历史根会话 + 根分组（子会话计数），以及当前进程内实时会话。 |
-| `GET /run?id=` | 运行完整快照：agents / tasks / taskEdges / tools / spans / timeline / files / fileHints / messages / errors / gaps / stats / limits / title / live 等。 |
-| `GET /diff?run=&agent=&seq=&index=` | 仅当前进程内实时会话可用的工作区文件差异（文本 hunk）；历史运行返回 `404 DIFF_UNAVAILABLE`。 |
-| `GET /stream?run=` | SSE：`hello`、`run.updated`、`runs.changed` 与心跳注释。 |
+| `GET /capabilities` | Plugin version, mode (`observe-only`), limits, feature flags. |
+| `GET /runs?limit=1..200&q=` | Run-list summaries: historical root sessions + root groups (sub-session counts), plus live sessions in the current process. |
+| `GET /run?id=` | Full snapshot of a run: agents / tasks / taskEdges / tools / spans / timeline / files / fileHints / messages / errors / gaps / stats / limits / title / live, etc. |
+| `GET /diff?run=&agent=&seq=&index=` | Workspace file diff (text hunks) — only for live sessions in the current process; historical runs return `404 DIFF_UNAVAILABLE`. |
+| `GET /stream?run=` | SSE: `hello`, `run.updated`, `runs.changed` and heartbeat comments. |
 
-错误码：`METHOD_NOT_ALLOWED`(405, `Allow: GET`)、`INVALID_ID`(400)、`INVALID_PARAM`(400)、`RUN_NOT_FOUND`(404)、`DIFF_UNAVAILABLE`(404)、`TOO_MANY_STREAMS`(503)、`NOT_FOUND`(404)。
+Error codes: `METHOD_NOT_ALLOWED` (405, `Allow: GET`), `INVALID_ID` (400), `INVALID_PARAM` (400), `RUN_NOT_FOUND` (404), `DIFF_UNAVAILABLE` (404), `TOO_MANY_STREAMS` (503), `NOT_FOUND` (404).
 
-### 事件来源
+### 📡 Event sources
 
-- 实时：`ctx.inject(['sessions'])` 监听 `session/created`、`session/event`、`session/disposed`，整棵子代理树按根会话归组为一个「运行」。
-- 历史：扫描 `<sessionsRoot>/<bucket>/<sessionDir>/session.v4.jsonl.zstd`（`DSH_HOME` 或 `~/.dsh` 下的 `sessions`，可用配置/环境变量覆盖）；只读索引头部并做 LRU 缓存。
-- 工作区文件：`workspace/changes` 事件 + workspace 快照（当前进程内）；工具参数推断的文件线索单独列出并标注非权威。
+- **Live** — `ctx.inject(['sessions'])` listens to `session/created`, `session/event`, `session/disposed`; the whole sub-agent tree is grouped under its root session as one “run”.
+- **History** — scans `<sessionsRoot>/<bucket>/<sessionDir>/session.v4.jsonl.zstd` (`sessions` under `DSH_HOME` or `~/.dsh`, overridable via config / environment variable); only headers are indexed, with an LRU cache.
+- **Workspace files** — `workspace/changes` events + workspace snapshots (live process only); file hints inferred from tool arguments are listed separately and marked non-authoritative.
 
-## 配置（可选）
+## ⚙️ Configuration (optional)
 
-`apply(ctx, config)` 支持 `sessionsRoot`、`preview`、`limits`（见 `src/host/limits.js` 的 `DEFAULT_LIMITS`，均可在合理范围内覆盖）。默认限额示例：`maxRunEvents=120000`、`maxRunSessions=80`、`maxTools=4000`、`maxMessages=500`、`maxFiles=600`、`maxSseClients=32`、`historyCacheEntries=24`、`snapshotCacheEntries=24`。
+`apply(ctx, config)` accepts `sessionsRoot`, `preview` and `limits` (see `DEFAULT_LIMITS` in `src/host/limits.js`; all can be overridden within reasonable ranges). Default limits include: `maxRunEvents=120000`, `maxRunSessions=80`, `maxTools=4000`, `maxMessages=500`, `maxFiles=600`, `maxSseClients=32`, `historyCacheEntries=24`, `snapshotCacheEntries=24`.
 
-## 已知限制
+## ⚠️ Known limitations
 
-- 历史日志不包含工作区文件快照与差异；历史运行的文件线索仅来自工具参数推断。
-- 仅展示真实用户/助手文本消息，不展示模型推理内容；文本在入库前脱敏并按 `messageChars` 截断。
-- 仅出现在 `subagent/catalog`、没有自身会话事件的子代理状态为「未知」，不推算其完成度。
+- 🗂️ Historical logs contain no workspace file snapshots or diffs; historical file hints come only from tool-argument inference.
+- 💬 Only real user / assistant text messages are shown — never model reasoning; text is redacted before storage and truncated by `messageChars`.
+- 👻 Sub-agents that only appear in `subagent/catalog` and have no session events of their own show status “未知” (unknown); their completion is never inferred.
+- 🧾 Run summaries and full snapshots agree: summaries of historical runs aggregate every sub-session in the root group (intermediate snapshots containing only the root session are not cached). See `IMPLEMENTATION_PLAN.md` for details.
 
-## 许可证
+## 📄 License
 
 [MIT](LICENSE) © 2026 jasonzeliu-ui
-- 运行摘要与完整快照一致：历史运行的摘要会聚合根分组内全部子会话（不缓存仅根会话的中间快照）。详情见 `IMPLEMENTATION_PLAN.md`。
