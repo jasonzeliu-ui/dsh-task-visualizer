@@ -6,7 +6,6 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/dsh-task-visualizer"><img src="https://img.shields.io/npm/v/dsh-task-visualizer?color=2563eb&logo=npm&logoColor=white" alt="npm version" /></a>
-  <a href="https://www.npmjs.com/package/dsh-task-visualizer"><img src="https://img.shields.io/npm/dm/dsh-task-visualizer?color=22c55e&logo=npm&logoColor=white" alt="npm downloads" /></a>
   <a href="https://github.com/jasonzeliu-ui/dsh-task-visualizer/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-16a34a?logo=opensourceinitiative&logoColor=white" alt="License: MIT" /></a>
   <a href="https://github.com/jasonzeliu-ui/dsh-task-visualizer/stargazers"><img src="https://img.shields.io/github/stars/jasonzeliu-ui/dsh-task-visualizer?color=f59e0b&logo=github" alt="GitHub stars" /></a>
 </p>
