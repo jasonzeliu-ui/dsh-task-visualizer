@@ -4,7 +4,7 @@ DeepSeek Harness 的**只读**执行可视化插件：默认打开面向管理�
 
 面板入口：DSH 侧边栏「任务可视化」（`sidebar.panellist` id `dsh-task-visualizer`，order 35）；主区域页面注册在 `main` 槽位。
 
-不安装也能先看：[离线演示 HTML](artifacts/demo/task-visualizer-demo.html)（单文件、无网络请求，下载后用浏览器双击打开，合成数据）。
+不安装也能先看：**[在线演示](https://jasonzeliu-ui.github.io/dsh-task-visualizer/)**（GitHub Pages，纯合成数据）或 [离线演示 HTML](artifacts/demo/task-visualizer-demo.html)（单文件、无网络请求，下载后双击用浏览器打开）。
 
 ![任务看板](artifacts/screenshots/boss-baseline.png)
 
@@ -96,7 +96,7 @@ npm run preview        # http://127.0.0.1:4791，合成演示 + 真实历史回�
 
 ### 离线演示 HTML
 
-`npm run demo:html` 生成 `artifacts/demo/task-visualizer-demo.html`：单文件、无网络请求，双击即可在浏览器打开（无需安装插件或启动服务）。打开后默认就是白天主题的任务看板与任务流程图。内含 1 个合成演示运行的 6 个阶段（基线 → 工具调用 → 等待审批 → 审批通过 → 新增任务 → 全部完成，顶部可暂停/重播/跳转）；看板底部「查看技术详情」同样可切换到拓扑、DAG 等技术视图；合成演示的文件 Diff 可用。产物只包含合成数据，不读取本机真实会话，可安全公开分发。
+`npm run demo:html` 生成 `artifacts/demo/task-visualizer-demo.html`：单文件、无网络请求，双击即可在浏览器打开（无需安装插件或启动服务）。打开后默认就是白天主题的任务看板与任务流程图。内含 1 个合成演示运行的 6 个阶段（基线 → 工具调用 → 等待审批 → 审批通过 → 新增任务 → 全部完成，顶部可暂停/重播/跳转）；看板底部「查看技术详情」同样可切换到拓扑、DAG 等技术视图；合成演示的文件 Diff 可用。产物只包含合成数据，不读取本机真实会话，可安全公开分发。仓库内的 `docs/index.html` 即该文件的副本，用作 GitHub Pages 在线演示的入口（`docs/.nojekyll` 关闭 Jekyll 处理）；重新生成演示后请一并复制：`cp artifacts/demo/task-visualizer-demo.html docs/index.html`。
 
 如需在本地演示里附带自己的真实历史运行做只读回放，可设置 `TV_DEMO_REAL=N`（例如 `TV_DEMO_REAL=8 npm run demo:html`），会额外内嵌本机最近的 N 个历史会话快照。**真实快照包含本机会话的标题、工作目录与消息文本，只适合本地查看，请勿提交或公开分发。**
 
