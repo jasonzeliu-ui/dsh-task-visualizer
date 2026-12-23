@@ -6,7 +6,7 @@ DeepSeek Harness 的**只读**执行可视化插件：默认打开面向管理�
 
 不安装也能先看：**[在线演示](https://jasonzeliu-ui.github.io/dsh-task-visualizer/)**（GitHub Pages，纯合成数据）或 [离线演示 HTML](artifacts/demo/task-visualizer-demo.html)（单文件、无网络请求，下载后双击用浏览器打开）。
 
-![任务看板](artifacts/screenshots/boss-baseline.png)
+![任务看板](https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/artifacts/screenshots/boss-baseline.png)
 
 ## 任务看板（默认视图）
 
@@ -28,7 +28,7 @@ DeepSeek Harness 的**只读**执行可视化插件：默认打开面向管理�
 
 从看板底部「查看技术详情」进入；详情页头部左上角「看板」按钮可随时返回。
 
-![拓扑与实时状态](artifacts/screenshots/detail-topology.png)
+![拓扑与实时状态](https://raw.githubusercontent.com/jasonzeliu-ui/dsh-task-visualizer/main/artifacts/screenshots/detail-topology.png)
 
 ## 功能
 
