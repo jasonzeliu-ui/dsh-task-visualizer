@@ -1,0 +1,61 @@
+{
+  "name": "dsh-task-visualizer",
+  "version": "0.1.0",
+  "description": "Read-only execution visualizer plugin for DeepSeek Harness: live agent topology, task DAG, tool spans, Gantt timeline and historical replay.",
+  "license": "MIT",
+  "author": "jasonzeliu-ui",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jasonzeliu-ui/dsh-task-visualizer.git"
+  },
+  "homepage": "https://github.com/jasonzeliu-ui/dsh-task-visualizer#readme",
+  "bugs": {
+    "url": "https://github.com/jasonzeliu-ui/dsh-task-visualizer/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "visualizer",
+    "observability",
+    "task-dashboard"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "preview": "node scripts/preview.mjs",
+    "demo:html": "node scripts/build-demo-html.mjs",
+    "check": "npm run build && npm test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

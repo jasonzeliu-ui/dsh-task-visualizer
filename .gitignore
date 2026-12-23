@@ -1,0 +1,10 @@
+# dependencies
+node_modules/
+
+# local-only artifacts (private screenshots / scratch files)
+artifacts/_local/
+
+# logs & OS noise
+*.log
+.DS_Store
+Thumbs.db
