@@ -209,6 +209,7 @@ async function main() {
     '  <meta charset="utf-8" />',
     '  <meta name="viewport" content="width=device-width, initial-scale=1" />',
     '  <title>任务可视化插件 · 离线演示</title>',
+    '  <link rel="icon" href="data:," />',
     '  <style>',
     css,
     '  </style>',
